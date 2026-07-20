@@ -1,0 +1,160 @@
+.piece {
+  --piece-fill-glint: #a8ddff;
+  --piece-fill-light: #3599e8;
+  --piece-fill-deep: #1165b3;
+  --piece-edge: #074d8f;
+  --piece-edge-highlight: rgb(255 255 255 / 0.4);
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0.045em 0.075em 0.055em rgb(7 36 64 / 0.3));
+}
+
+.piece--white {
+  --piece-fill-glint: #fff;
+  --piece-fill-light: #f7fbff;
+  --piece-fill-deep: #cbd8e0;
+  --piece-edge: #697c89;
+  --piece-edge-highlight: rgb(255 255 255 / 0.82);
+}
+
+.piece__fill-glint {
+  stop-color: var(--piece-fill-glint);
+  stop-opacity: 0.82;
+}
+
+.piece__fill-light {
+  stop-color: var(--piece-fill-light);
+  stop-opacity: 0.68;
+}
+
+.piece__fill-deep {
+  stop-color: var(--piece-fill-deep);
+  stop-opacity: 0.72;
+}
+
+.piece__body,
+.piece__emphasis {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.piece__body {
+  stroke: var(--piece-edge);
+  stroke-width: 0.095;
+  paint-order: fill stroke;
+}
+
+.piece__sheen {
+  pointer-events: none;
+}
+
+.piece__invalid-pattern,
+.piece__emphasis {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.piece__invalid-line {
+  stroke: #69252b;
+  stroke-width: 0.075;
+}
+
+.piece--ghost {
+  filter: drop-shadow(0.025em 0.05em 0.035em rgb(7 36 64 / 0.18));
+}
+
+.piece--ghost .piece__body {
+  fill-opacity: 0.44;
+  stroke-opacity: 0.68;
+}
+
+.piece--ghost .piece__sheen {
+  opacity: 0.42;
+}
+
+.piece--invalid {
+  filter: none;
+}
+
+.piece--invalid .piece__body {
+  fill-opacity: 0.16;
+  stroke: #78333a;
+  stroke-dasharray: 0.16 0.11;
+}
+
+.piece--invalid .piece__sheen {
+  opacity: 0;
+}
+
+.piece--invalid .piece__invalid-pattern {
+  opacity: 0.56;
+}
+
+.piece--absent {
+  filter: none;
+}
+
+.piece--absent .piece__body {
+  fill: none;
+  stroke: var(--piece-edge);
+  stroke-opacity: 0.38;
+  stroke-width: 0.075;
+  stroke-dasharray: 0.13 0.12;
+}
+
+.piece--absent .piece__sheen {
+  opacity: 0;
+}
+
+.piece--hint {
+  filter:
+    drop-shadow(0 0 0.08em rgb(255 196 63 / 0.9))
+    drop-shadow(0.045em 0.075em 0.045em rgb(7 36 64 / 0.22));
+}
+
+.piece--hint .piece__body {
+  fill-opacity: 0.58;
+}
+
+.piece--hint .piece__emphasis {
+  opacity: 1;
+  stroke: #ffc43f;
+  stroke-width: 0.09;
+  stroke-dasharray: 0.11 0.09;
+  animation: piece-hint-pulse 1s ease-in-out infinite alternate;
+}
+
+.piece--highlight .piece__emphasis {
+  opacity: 1;
+  stroke: #ffd36a;
+  stroke-width: 0.105;
+}
+
+.piece--highlight {
+  filter:
+    drop-shadow(0 0 0.075em rgb(255 205 96 / 0.72))
+    drop-shadow(0.045em 0.075em 0.055em rgb(7 36 64 / 0.3));
+}
+
+.piece--empty {
+  visibility: hidden;
+}
+
+@keyframes piece-hint-pulse {
+  from {
+    stroke-opacity: 0.52;
+  }
+  to {
+    stroke-opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece--hint .piece__emphasis {
+    animation: none;
+  }
+}
