@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">LINKX</title>
+  <defs>
+    <linearGradient id="background" x1="70" y1="40" x2="442" y2="472" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1d1231"/>
+      <stop offset="1" stop-color="#08060d"/>
+    </linearGradient>
+    <linearGradient id="link" x1="126" y1="112" x2="386" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#47bfff"/>
+      <stop offset="0.48" stop-color="#863bff"/>
+      <stop offset="1" stop-color="#c870ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="104" fill="url(#background)"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".075" stroke-width="4">
+    <path d="M96 176h320M96 256h320M96 336h320"/>
+    <path d="M176 96v320M256 96v320M336 96v320"/>
+  </g>
+  <path d="M126 126h84v78h92v-78h84v130h-84v130h-84v-78h-92V178h84" fill="none" stroke="url(#link)" stroke-linecap="round" stroke-linejoin="round" stroke-width="48"/>
+  <circle cx="126" cy="126" r="25" fill="#86d9ff"/>
+  <circle cx="386" cy="386" r="25" fill="#d69aff"/>
+</svg>
